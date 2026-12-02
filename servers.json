@@ -1,6 +1,22 @@
 {
   "version": 1,
-  "servers": [],
+  "servers": [
+    {
+      "id": "e0352663-2bbf-465f-9408-12344314ad2e",
+      "ip": "163.5.97.153",
+      "name": "Real USA",
+      "port": 16261,
+      "transferPort": 16263,
+      "fingerprint": "91d2d8da74dbaafa0bca127e3d7206c2ef6b9a0b59c43cf6c748b9f3224f7afd",
+      "description": "",
+      "manual": false,
+      "alternative": "",
+      "ownerId": "anon:e0352663-2bbf-465f-9408-12344314ad2e",
+      "recommended": false,
+      "hidden": false,
+      "blocked": false
+    }
+  ],
   "privateInbox": {
     "ip": "163.5.97.153",
     "port": 16264,
