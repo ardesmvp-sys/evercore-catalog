@@ -5,17 +5,6 @@
       "name": "Project Season",
       "address": "26.27.77.99:16261",
       "description": "Discord: https://discord.gg/KusxkE46aY"
-    },
-    {
-      "name": "Real USA",
-      "ip": "163.5.97.153",
-      "port": 16261,
-      "transferPort": 16263,
-      "description": "",
-      "manual": false,
-      "alternative": "",
-      "fingerprint": "91d2d8da74dbaafa0bca127e3d7206c2ef6b9a0b59c43cf6c748b9f3224f7afd",
-      "publisherId": "abf214c0-3297-4df0-84b2-ac77f7875c8f"
     }
   ],
   "privateInbox": {
