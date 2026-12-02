@@ -1,12 +1,6 @@
 {
   "version": 1,
-  "servers": [
-    {
-      "name": "Project Season",
-      "address": "26.27.77.99:16261",
-      "description": "Discord: https://discord.gg/KusxkE46aY"
-    }
-  ],
+  "servers": [],
   "privateInbox": {
     "ip": "163.5.97.153",
     "port": 16264,
