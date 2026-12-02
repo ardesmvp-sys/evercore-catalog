@@ -21,5 +21,6 @@
     "ip": "163.5.97.153",
     "port": 16264,
     "fingerprint": "01926a6482a3e58a249209a4432d2f45087d3da622c2167c81a114f211ed8b58"
-  }
+  },
+  "cloudRegistry": "https://evercore-registry-4fc9d33ce2e8437685de.ardesmvp.workers.dev"
 }
