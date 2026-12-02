@@ -17,5 +17,10 @@
       "fingerprint": "91d2d8da74dbaafa0bca127e3d7206c2ef6b9a0b59c43cf6c748b9f3224f7afd",
       "publisherId": "abf214c0-3297-4df0-84b2-ac77f7875c8f"
     }
-  ]
+  ],
+  "privateInbox": {
+    "ip": "163.5.97.153",
+    "port": 16264,
+    "fingerprint": "01926a6482a3e58a249209a4432d2f45087d3da622c2167c81a114f211ed8b58"
+  }
 }
