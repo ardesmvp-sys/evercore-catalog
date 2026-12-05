@@ -1,42 +1,42 @@
-# Security and privacy / Безопасность и конфиденциальность
+# Безопасность и конфиденциальность
 
-## Downloads
+**Русский** · [English](SECURITY.en.md)
 
-Use the [official project release page](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest). Verify that the repository owner and release version are correct. Do not disable antivirus, Windows security controls or game ownership checks to run EVERCORE. Current portable builds may lack Windows Authenticode signing. The launcher's signed update manifest is a separate integrity mechanism.
+## Скачивание приложения
 
-## Data handling
+Используйте [страницу релизов проекта](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest). Проверяйте владельца репозитория и версию релиза. Не отключайте антивирус, средства защиты Windows и проверки владения игрой ради запуска EVERCORE.
 
-EVERCORE uses local game/profile settings, server configuration, mod information and connection information to perform the requested operations. Participating servers and connected services have their own policies. Public catalog visibility must not be interpreted as permission to publish credentials, private invitations or player information.
+Текущие портативные сборки могут не иметь подписи Windows Authenticode. Подписанный манифест обновления лаунчера — отдельный механизм проверки целостности.
 
-The application has diagnostics and log-export features. Depending on the selected report, logs may contain game, launcher and Steam troubleshooting data, version information, local paths and technical identifiers. Some diagnostic paths apply redaction; automated redaction cannot guarantee removal of all sensitive information.
+## Обработка данных
 
-Review reports before sharing. Do not publish raw diagnostic archives in public issues. Never disclose passwords, account tokens, private keys, private network invitations, personal contact information or confidential server configuration. If reporting a sensitive security problem, first request a private reporting channel via a minimal issue without the sensitive details.
+EVERCORE использует локальные настройки игры и профиля, конфигурацию сервера, сведения о модификациях и подключении для выполнения запрошенных операций. У участвующих серверов и подключённых сервисов могут быть собственные правила обработки данных.
 
-This is a user-facing security notice, not a comprehensive legally binding privacy policy. A full data-flow and retention audit is required before making claims about all data processing, retention and deletion.
+Публичная видимость сервера не должна рассматриваться как разрешение на публикацию учётных данных, приватных приглашений и информации об игроках.
 
-## Third-party code and platform rules
+Приложение позволяет формировать диагностические отчёты и экспортировать журналы. В зависимости от состава отчёта они могут содержать технические журналы игры, лаунчера и Steam, сведения о версиях, локальные пути и технические идентификаторы. Некоторые механизмы диагностики очищают конфиденциальные данные, однако автоматическая очистка не гарантирует удаления всех чувствительных сведений.
 
-- Project Zomboid, Steam, Radmin VPN and mods are separate products or projects.
-- Mod authors retain their rights. Workshop availability does not automatically grant redistribution permission.
-- Administrators must ensure authorization for server-file distribution and comply with applicable licenses and platform rules.
-- Java integrations may execute code within the game process. Integrity checks are not a safety certification; use components from trusted authors and review their permissions.
-- The optional Lua-only menu link opens a fixed public HTTPS project page only on user action. It neither downloads nor starts external programs and has no telemetry.
-- The launcher does not confer game ownership or server authorization.
+Проверяйте отчёты перед отправкой. Не публикуйте необработанные диагностические архивы в открытых Issues. Не раскрывайте пароли, токены, приватные ключи, сетевые приглашения, личные контактные данные и закрытую конфигурацию сервера.
 
-Official references: [Project Zomboid Modding Policy](https://projectzomboid.com/blog/modding-policy/), [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/), [Steam Online Conduct](https://store.steampowered.com/online_conduct/).
+Для сообщения о чувствительной проблеме безопасности сначала запросите приватный канал связи через краткое обращение без раскрытия подробностей.
 
-## Reporting an issue
+Это информационное уведомление для пользователей, а не исчерпывающая юридическая политика конфиденциальности. Для окончательных заявлений обо всех видах обработки, сроках хранения и удалении данных требуется полный аудит потоков данных.
 
-Use [Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues). Include reproducible steps, versions, expected/actual behavior and redacted excerpts. For security-sensitive problems, request a private channel first. Do not include proof-of-concept details or secrets in a public issue.
+## Сторонний код и правила платформ
 
-## По-русски
+- Project Zomboid, Steam, Radmin VPN и модификации являются самостоятельными продуктами или проектами.
+- Авторы модификаций сохраняют свои права. Доступность файла в Workshop не означает автоматического разрешения на его распространение.
+- Администраторы должны иметь разрешения на раздачу файлов сервера и соблюдать лицензии и условия платформ.
+- Java-интеграции могут выполнять код в процессе игры. Проверка целостности не является сертификатом безопасности. Используйте компоненты доверенных авторов и проверяйте их разрешения.
+- Планируемый Lua-мод для главного меню будет открывать фиксированную публичную HTTPS-страницу проекта только по действию пользователя. Он не предназначен для скачивания или запуска внешних программ либо сбора телеметрии.
+- Лаунчер не предоставляет право владения игрой или доступ к закрытому серверу.
 
-Скачивайте EVERCORE только со страницы релизов этого проекта. Проверка подписанного манифеста обновления и SHA-256 не равнозначна сертификату подписи Windows. Не отключайте средства защиты ради запуска.
+Официальные документы: [политика модификаций Project Zomboid](https://projectzomboid.com/blog/modding-policy/), [соглашение подписчика Steam](https://store.steampowered.com/subscriber_agreement/), [правила поведения Steam](https://store.steampowered.com/online_conduct/).
 
-Диагностические отчёты могут содержать технические журналы, версии, пути и идентификаторы. Перед отправкой обязательно проверьте содержимое архива. Не размещайте приватные отчёты, пароли, токены, ключи и приглашения в публичных Issues.
+## Как сообщить об ошибке
 
-Используйте Java-компоненты только из доверенных источников. Авторы сторонних модов сохраняют свои права. Администратор отвечает за наличие разрешений на распространение модификаций. Наличие сервера в каталоге не предоставляет доступ к его закрытой сети или игровому аккаунту.
+Используйте [GitHub Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues). Укажите шаги воспроизведения, версии, ожидаемое и фактическое поведение, а также очищенные фрагменты журналов.
 
-Это информационное уведомление, а не окончательная юридическая политика конфиденциальности. Детальный аудит обработки и хранения данных ещё необходим.
+Для чувствительных проблем безопасности сначала запросите приватный канал связи. Не публикуйте секреты или подробности, позволяющие воспроизвести уязвимость.
 
-[Вернуться к README](../README.md) · [Архитектура](ARCHITECTURE.md)
+[Вернуться на главную](../README.md) · [Техническая архитектура](ARCHITECTURE.md)
