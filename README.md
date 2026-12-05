@@ -1,5 +1,7 @@
 # EVERCORE
 
+![EVERCORE — Project Zomboid community launcher](assets/evercore-banner.svg)
+
 **Независимый лаунчер и инструмент управления выделенными серверами Project Zomboid.**
 
 **Русский** · [English](README.en.md)
@@ -7,6 +9,9 @@
 [![Скачать EVERCORE](https://img.shields.io/badge/Скачать-EVERCORE-bb3447?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) [![Windows x64](https://img.shields.io/badge/Windows-x64-444444?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases) [![Project Zomboid](https://img.shields.io/badge/Project%20Zomboid-Build%2042-444444?style=for-the-badge)](https://projectzomboid.com/)
 
 [Скачать](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Техническая архитектура](docs/ARCHITECTURE.md) · [Безопасность и конфиденциальность](docs/SECURITY.md) · [Сообщить об ошибке](https://github.com/ardesmvp-sys/evercore-catalog/issues) · [Discord](https://discord.gg/KusxkE46aY)
+
+
+[Частые вопросы](docs/FAQ.md) · [История изменений](CHANGELOG.md) · [Дорожная карта](ROADMAP.md)
 
 ## Что такое EVERCORE?
 

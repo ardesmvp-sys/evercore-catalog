@@ -1,0 +1,58 @@
+name: Ошибка / Bug report
+description: Сообщить о воспроизводимой ошибке EVERCORE
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не публикуйте пароли, токены, IP закрытых сетей, личные данные или необработанные логи. Для помощи используйте [Discord](https://discord.gg/KusxkE46aY).
+  - type: input
+    id: launcher
+    attributes:
+      label: Версия EVERCORE / Launcher version
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Версия игры / Game version
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Этап / Stage
+      options:
+        - Запуск / Startup
+        - Подключение / Connection
+        - Моды / Mods
+        - Java-компоненты / Java components
+        - Сервер / Server management
+        - Обновление / Update
+        - Другое / Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое и фактическое поведение / Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Текст ошибки и очищенные фрагменты журналов / Redacted error details
+      description: Не прикладывайте необработанный диагностический архив.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Конфиденциальность / Privacy
+      options:
+        - label: Я проверил сообщение на отсутствие чувствительных данных / I reviewed this report for sensitive information.
+          required: true

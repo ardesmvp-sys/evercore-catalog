@@ -1,0 +1,21 @@
+name: Предложение / Feature request
+description: Предложить улучшение EVERCORE
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему нужно решить? / What problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение / Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Дополнительные сведения / Additional context
+      description: Не включайте конфиденциальную информацию.

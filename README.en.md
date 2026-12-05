@@ -1,5 +1,7 @@
 # EVERCORE
 
+![EVERCORE — Project Zomboid community launcher](assets/evercore-banner.svg)
+
 [Русский](README.md) · **English**
 
 
@@ -8,6 +10,9 @@
 [![Download latest release](https://img.shields.io/badge/Download-latest%20release-bb3447?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) [![Windows x64](https://img.shields.io/badge/Windows-x64-444444?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases) [![Project Zomboid](https://img.shields.io/badge/Project%20Zomboid-Build%2042-444444?style=for-the-badge)](https://projectzomboid.com/)
 
 [Download](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Technical overview](docs/ARCHITECTURE.en.md) · [Privacy and security](docs/SECURITY.en.md) · [Report an issue](https://github.com/ardesmvp-sys/evercore-catalog/issues) · [Discord](https://discord.gg/KusxkE46aY)
+
+
+[FAQ](docs/FAQ.en.md) · [Changelog](CHANGELOG.en.md) · [Roadmap](ROADMAP.en.md)
 
 ## What is EVERCORE?
 

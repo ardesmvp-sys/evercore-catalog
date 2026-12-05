@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Поддержка EVERCORE / EVERCORE support
+    url: https://discord.gg/KusxkE46aY
+    about: Помощь с установкой и подключением / Setup and connection help
+  - name: Безопасность / Security
+    url: https://github.com/ardesmvp-sys/evercore-catalog/blob/main/docs/SECURITY.md
+    about: Как безопасно сообщить о проблеме / Responsible reporting
