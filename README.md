@@ -1,99 +1,92 @@
 # EVERCORE
 
-**An independent community launcher and server management tool for Project Zomboid.**
+**Независимый лаунчер и инструмент управления выделенными серверами Project Zomboid.**
 
-[![Download latest release](https://img.shields.io/badge/Download-latest%20release-bb3447?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) [![Windows x64](https://img.shields.io/badge/Windows-x64-444444?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases) [![Project Zomboid](https://img.shields.io/badge/Project%20Zomboid-Build%2042-444444?style=for-the-badge)](https://projectzomboid.com/)
+**Русский** · [English](README.en.md)
 
-[Download / Скачать](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Русская версия](#русская-версия) · [Technical overview](docs/ARCHITECTURE.md) · [Privacy and security](docs/SECURITY.md) · [Report an issue](https://github.com/ardesmvp-sys/evercore-catalog/issues)
+[![Скачать EVERCORE](https://img.shields.io/badge/Скачать-EVERCORE-bb3447?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) [![Windows x64](https://img.shields.io/badge/Windows-x64-444444?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases) [![Project Zomboid](https://img.shields.io/badge/Project%20Zomboid-Build%2042-444444?style=for-the-badge)](https://projectzomboid.com/)
 
-## What is EVERCORE?
+[Скачать](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Техническая архитектура](docs/ARCHITECTURE.md) · [Безопасность и конфиденциальность](docs/SECURITY.md) · [Сообщить об ошибке](https://github.com/ardesmvp-sys/evercore-catalog/issues)
 
-EVERCORE helps players connect to supported modded multiplayer servers and gives administrators a single interface for common dedicated-server tasks. Its aim is to make complex mod collections easier to prepare, without requiring players to manually copy hundreds of files.
+## Что такое EVERCORE?
 
-EVERCORE is optional and unofficial. You need a legitimate copy of Project Zomboid. It does not replace Steam, game ownership, server access permissions, or the game's multiplayer authentication.
+EVERCORE помогает игрокам подключаться к поддерживаемым многопользовательским серверам с модификациями, а администраторам — управлять выделенными серверами в едином интерфейсе. Основная задача приложения — упростить подготовку сложных сборок без необходимости вручную копировать сотни файлов.
 
-### For players
+Использование EVERCORE добровольное. Это неофициальное приложение, для которого необходима легальная копия Project Zomboid. Лаунчер не заменяет Steam, право владения игрой, разрешения на доступ к серверу и игровую аутентификацию.
 
-- Browse participating servers and choose a server to join.
-- Prepare the required mod files in an isolated local server profile.
-- Reuse existing compatible files, obtain missing Workshop items through SteamCMD, and, where available and authorized, obtain required files from the server.
-- Verify file integrity and display preparation progress, download speed and disk-write speed.
-- Check supported Java integrations, with user consent where required.
-- Launch the installed game and pass the connection request to it.
-- Create diagnostic reports to help investigate failures.
+## Возможности
 
-### For administrators
+### Для игроков
 
-- Configure and start or stop a locally managed dedicated server.
-- Review server packages, Workshop updates and selected mod changes.
-- Maintain server settings, registered mods and supported integrations.
-- Manage catalog visibility and share server information with players.
-- Distribute permitted server files and review diagnostic information.
+- Каталог участвующих серверов и выбор сервера для подключения.
+- Подготовка необходимых модификаций в отдельном локальном профиле сервера.
+- Повторное использование совместимых файлов, получение недостающих пакетов Workshop через SteamCMD и, при наличии разрешений и доступной раздачи, получение файлов с сервера.
+- Проверка целостности файлов, отображение прогресса подготовки, скорости скачивания и записи на диск.
+- Проверка поддерживаемых Java-компонентов с запросом согласия там, где это необходимо.
+- Запуск установленной игры и передача ей запроса на подключение.
+- Создание диагностических отчётов для поиска причин ошибок.
 
-## Getting started
+### Для администраторов
 
-1. Install Project Zomboid through Steam. Keep your game version compatible with the server you want to join.
-2. Open the [latest release](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest).
-3. Download **EVERCORE.v&lt;version&gt;-x64.exe** from Assets. The separate `evercore-update.json` is used by the launcher update system; players normally do not need to download it.
-4. Save the EXE to a folder you control and run it. Follow the in-app profile and setup prompts.
-5. For multiplayer, select a supported server, review any required network or Java-component permissions, and follow the preparation steps. Once the launcher reports readiness, choose **Play**.
-6. If a server uses Radmin VPN, you need authorized access to its network. A catalog entry does not grant network or server access.
+- Настройка, запуск и остановка локально управляемого выделенного сервера.
+- Просмотр серверных пакетов и обновлений Workshop, выбор отдельных изменений модификаций.
+- Управление настройками сервера, зарегистрированными модами и поддерживаемыми интеграциями.
+- Управление видимостью сервера в каталоге и предоставление игрокам информации о сервере.
+- Раздача файлов, на распространение которых имеются необходимые разрешения, и просмотр диагностической информации.
 
-**Requirements:** 64-bit Windows, a legitimate installed copy of Project Zomboid, internet access, sufficient free disk space for the selected mod collection, and any network requirements of the selected server. Build 42 compatibility depends on the game patch, mods and integrations. Windows is the current launcher target; Linux and macOS launchers are not advertised as supported.
+## Установка и первый запуск
 
-The first connection can take a long time for large collections. Later connections may reuse verified local files. Steam availability, network capacity, disk performance and the server's setup all affect preparation time.
+1. Установите Project Zomboid через Steam. Версия игры должна быть совместима с выбранным сервером.
+2. Откройте [страницу последнего релиза EVERCORE](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest).
+3. В разделе **Assets** скачайте файл **EVERCORE.v&lt;версия&gt;-x64.exe**. Файл `evercore-update.json` предназначен для системы обновления лаунчера; игроку обычно не нужно скачивать его вручную.
+4. Сохраните EXE в доступную вам папку, запустите приложение и выполните необходимые шаги авторизации и настройки.
+5. Выберите поддерживаемый сервер, ознакомьтесь с необходимыми сетевыми разрешениями и запросами установки Java-компонентов. После завершения подготовки нажмите «Играть».
+6. Если сервер использует Radmin VPN, необходимо разрешённое подключение к его сети. Наличие сервера в каталоге само по себе не предоставляет доступ к сети или игре.
 
-## How it works
+### Системные требования
 
-The client obtains the server's expected mod list, checks local files and tries to prepare a matching profile. Files are verified against the expected manifest. If SteamCMD stalls or repeatedly fails, the current client can defer unavailable packages to the server's file-transfer route, provided that route is available and the files may be redistributed. Existing matching files are reused rather than downloaded again.
+64-разрядная Windows, легальная установленная копия Project Zomboid, подключение к интернету, достаточное свободное место для выбранной сборки и соблюдение сетевых требований сервера. Совместимость с Build 42 зависит от конкретного патча игры, модов и интеграций. Linux и macOS пока не заявлены как поддерживаемые платформы лаунчера.
 
-Launcher updates are distributed through GitHub Releases. The updater validates a signed update manifest and the expected file size and SHA-256 digest before applying an update. This is separate from Windows Authenticode signing.
+Первое подключение к серверу с большой сборкой может занять значительное время. При последующих подключениях могут использоваться уже проверенные локальные файлы. Скорость подготовки зависит от доступности Steam, пропускной способности сети, производительности накопителя и конфигурации сервера.
 
-For a more technical explanation, see [Architecture](docs/ARCHITECTURE.md). For privacy, third-party components, known limitations and responsible reporting, see [Security and privacy](docs/SECURITY.md).
+## Как это работает
 
-## Optional in-game menu link
+Лаунчер получает список ожидаемых модификаций сервера, проверяет локальные файлы и подготавливает соответствующий профиль. Целостность файлов сверяется с манифестом. Если SteamCMD зависает или неоднократно выдаёт ошибки, недоступные пакеты могут быть получены через механизм раздачи сервера, если он доступен и имеются разрешения на распространение файлов. Подходящие файлы используются повторно вместо повторного скачивания.
 
-A separate Lua-only **EVERCORE — Menu Link** mod is being prepared for Build 42. It adds a small optional link in the main menu to this GitHub project page. It does not install or run the external launcher, download executables, collect data, change gameplay or require a server-side component. Downloading and running EVERCORE remains a separate, voluntary action.
+Обновления EVERCORE распространяются через GitHub Releases. Перед применением обновления лаунчер проверяет подпись манифеста, ожидаемый размер файла и контрольную сумму SHA-256. Это отдельный механизм, не равнозначный подписи Windows Authenticode.
 
-The Workshop version has not yet been published. Its public availability depends on compatibility testing and the applicable Steam and Project Zomboid rules.
+Подробнее: [архитектура и технические принципы](docs/ARCHITECTURE.md), [безопасность, конфиденциальность и ограничения](docs/SECURITY.md).
 
-## Status and limitations
+## Дополнительный мод для главного меню
 
-EVERCORE is actively developed. It is not a guarantee of successful connection to every server or compatibility with every mod. The current network integration depends on server configuration, and some tasks may require user confirmation. SteamCMD, external services and unsupported Java mods can fail independently of the launcher. Please review the release notes and report reproducible issues.
+Для Build 42 подготавливается отдельный Lua-мод **EVERCORE — Menu Link**. Он добавит небольшую необязательную кнопку в главном меню, ведущую на страницу проекта GitHub. Мод не устанавливает и не запускает внешнее приложение, не скачивает EXE, не собирает данные, не меняет игровой процесс и не требует серверного компонента.
 
-Planned directions include improved adaptive downloads, alternative connectivity options, deeper mod management, self-diagnostics and server monitoring. These are future goals, not promises of currently available features.
+Скачивание и запуск EVERCORE — отдельное добровольное действие игрока.
 
-## Support
+Мод ещё не опубликован в Steam Workshop. Публикация зависит от проверки совместимости и соблюдения правил Steam и Project Zomboid.
 
-Use [GitHub Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues) for reproducible non-sensitive problems. Include launcher and game versions, the stage where the issue occurred, and a short description of expected and actual behavior. Do not post passwords, network invitations, account tokens, personal information or raw private logs. Review and redact diagnostics before sharing.
+## Состояние проекта и ограничения
 
-## Русская версия
+EVERCORE активно развивается. Успешное подключение к каждому серверу и совместимость со всеми модами не гарантируются. Сетевая интеграция зависит от конфигурации сервера; для отдельных действий может потребоваться подтверждение пользователя. SteamCMD, внешние сервисы и неподдерживаемые Java-моды могут работать нестабильно независимо от лаунчера.
 
-**EVERCORE — независимый лаунчер и инструмент управления выделенными серверами Project Zomboid.**
+### Дальнейшее развитие
 
-Приложение помогает игрокам подготовить модификации выбранного сервера, проверить совместимость файлов и запустить установленную игру. Администраторы могут управлять сервером, настройками, зарегистрированными модами, обновлениями и каталогом.
+- Улучшение адаптивной загрузки и возобновления скачивания.
+- Альтернативные способы сетевого подключения.
+- Расширенное управление модификациями.
+- Автоматическая диагностика.
+- Мониторинг серверов.
 
-### Как начать
+Это запланированные направления, а не перечень уже реализованных функций.
 
-1. Установите легальную копию Project Zomboid через Steam.
-2. Перейдите в [последний релиз EVERCORE](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest).
-3. В разделе Assets скачайте файл `EVERCORE.v<версия>-x64.exe`.
-4. Запустите лаунчер, войдите в профиль и выполните необходимые шаги в интерфейсе.
-5. Выберите сервер, дождитесь подготовки сборки и нажмите «Играть». Если сервер использует Radmin VPN, необходимо разрешённое подключение к его сети.
+## Поддержка
 
-При первом входе объём модификаций может быть большим. Лаунчер ищет подходящие файлы на ПК, загружает недостающие пакеты через SteamCMD и при необходимости использует доступную раздачу сервера. Проверка файлов, скорость скачивания и запись на диск отображаются отдельно. Повторный вход может быть значительно быстрее благодаря сохранённому профилю.
+О воспроизводимых ошибках без конфиденциальной информации сообщайте в [GitHub Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues). Укажите версии лаунчера и игры, этап возникновения ошибки, ожидаемое и фактическое поведение.
 
-### Важно
-
-- EVERCORE — не официальный продукт The Indie Stone или Valve и не замена Steam.
-- Лаунчер не предоставляет право доступа к игре или закрытым серверам.
-- Поддержка конкретных модов, Java-компонентов и версий игры зависит от совместимости.
-- Распространение сторонних модов требует соблюдения лицензий и разрешений авторов.
-- При отправке диагностических материалов проверьте, что в них нет личных данных.
-- Не устанавливайте неподтверждённые версии из сторонних источников.
-
-[Техническое описание (EN/RU)](docs/ARCHITECTURE.md) · [Безопасность и конфиденциальность (EN/RU)](docs/SECURITY.md) · [Сообщить об ошибке](https://github.com/ardesmvp-sys/evercore-catalog/issues)
+Не публикуйте пароли, токены, приватные сетевые приглашения, персональные данные и необработанные диагностические архивы. Перед отправкой проверяйте и очищайте журналы от конфиденциальных сведений.
 
 ---
 
-Project Zomboid belongs to The Indie Stone. Steam is a service of Valve. Radmin VPN and third-party mods retain their respective ownership and terms. EVERCORE is an independent community project. This repository hosts public catalog data, documentation and release assets; it is not the complete launcher source repository.
+Project Zomboid принадлежит The Indie Stone. Steam — сервис Valve. Radmin VPN и сторонние модификации принадлежат соответствующим правообладателям и имеют собственные условия использования. EVERCORE — независимый проект сообщества.
+
+Этот репозиторий содержит публичные данные каталога, документацию и релизы приложения, а не полный исходный код лаунчера.
