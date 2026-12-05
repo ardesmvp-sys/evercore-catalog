@@ -30,6 +30,8 @@ Official references: [Project Zomboid Modding Policy](https://projectzomboid.com
 
 ## Reporting an issue
 
+Application support is available on [Discord](https://discord.gg/KusxkE46aY). Review diagnostic reports and agree on a safe way to share them with the support team before sending.
+
 Use [Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues). Include reproducible steps, versions, expected/actual behavior and redacted excerpts. For security-sensitive problems, request a private channel first. Do not include proof-of-concept details or secrets in a public issue.
 
 [Back to README](../README.en.md) · [Architecture](ARCHITECTURE.en.md)
