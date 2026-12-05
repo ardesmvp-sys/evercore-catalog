@@ -20,6 +20,12 @@ EVERCORE helps players connect to supported modded multiplayer servers and gives
 
 EVERCORE is optional and unofficial. You need a legitimate copy of Project Zomboid. It does not replace Steam, game ownership, server access permissions, or the game's multiplayer authentication.
 
+## Application interface
+
+[View interface screenshots (demo data)](docs/SCREENSHOTS.md)
+
+![Server management — demo data](assets/screenshots/server.png)
+
 ### For players
 
 - Browse participating servers and choose a server to join.
