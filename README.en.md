@@ -26,6 +26,8 @@ EVERCORE is optional and unofficial. You need a legitimate copy of Project Zombo
 
 ![Server management — demo data](assets/screenshots/server.png)
 
+## Features
+
 ### For players
 
 - Browse participating servers and choose a server to join.
