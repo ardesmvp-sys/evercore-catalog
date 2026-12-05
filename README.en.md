@@ -22,9 +22,9 @@ EVERCORE is optional and unofficial. You need a legitimate copy of Project Zombo
 
 ## Application interface
 
-[View interface screenshots (demo data)](docs/SCREENSHOTS.md)
+[View current interface screenshots](docs/SCREENSHOTS.md)
 
-![Server management — demo data](assets/screenshots/server.png)
+![Server management — EVERCORE 1.55.82](assets/screenshots/server.png)
 
 ## Features
 

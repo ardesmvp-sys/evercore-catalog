@@ -1,8 +1,8 @@
 # Интерфейс EVERCORE / Interface
 
-**Демонстрационные снимки интерфейса версии 1.55.82.** Снимки получены из рендерера приложения в отдельной среде с тестовыми данными, без подключения к реальным серверам. Значения скорости и состояния приведены для иллюстрации, а не для оценки производительности.
+**Актуальные снимки приложения версии 1.55.82.** Сняты непосредственно в работающем лаунчере. Имя профиля, аватар, игровое время, локальные пути и имя файла конфигурации скрыты. Остальной интерфейс сохранён без перерисовки. Состояние серверов и настройки отображают момент съёмки.
 
-**Demonstration screenshots of version 1.55.82.** Captured from the application renderer in an isolated environment with sample data, not connected to live servers. Rates and statuses are illustrative, not performance benchmarks.
+**Actual screenshots of version 1.55.82.** Captured directly from the running launcher. Profile name, avatar, playtime, local paths and the configuration filename are redacted; the remaining interface is unchanged. Server statuses and settings reflect the capture time.
 
 ## Главная страница / Home
 
@@ -12,12 +12,20 @@
 
 ![Управление сервером / Server management](../assets/screenshots/server.png)
 
-## Настройка игры / Game settings
+## Каталог серверов / Server catalog
 
-![Настройка игры / Game settings](../assets/screenshots/game-settings.png)
+![Каталог серверов / Server catalog](../assets/screenshots/catalog.png)
 
-## Загрузка модификаций / Mod download
+## Настройка игры и Java-агентов / Game settings and Java agents
 
-![Загрузка модификаций / Mod download](../assets/screenshots/download.png)
+![Настройка игры и Java-агентов / Game settings and Java agents](../assets/screenshots/game-settings.png)
+
+## Как это работает / How it works
+
+![Как это работает / How it works](../assets/screenshots/faq.png)
+
+## Настройки лаунчера / Launcher settings
+
+![Настройки лаунчера / Launcher settings](../assets/screenshots/settings.png)
 
 [На главную](../README.md) · [English](../README.en.md)

@@ -23,7 +23,7 @@ EVERCORE помогает игрокам подключаться к подде�
 
 [Посмотреть скриншоты интерфейса](docs/SCREENSHOTS.md)
 
-![Управление сервером — демонстрационные данные](assets/screenshots/server.png)
+![Управление сервером — EVERCORE 1.55.82](assets/screenshots/server.png)
 
 ## Возможности
 
