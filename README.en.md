@@ -7,7 +7,7 @@
 
 [![Download latest release](https://img.shields.io/badge/Download-latest%20release-bb3447?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) [![Windows x64](https://img.shields.io/badge/Windows-x64-444444?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases) [![Project Zomboid](https://img.shields.io/badge/Project%20Zomboid-Build%2042-444444?style=for-the-badge)](https://projectzomboid.com/)
 
-[Download](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Technical overview](docs/ARCHITECTURE.en.md) · [Privacy and security](docs/SECURITY.en.md) · [Report an issue](https://github.com/ardesmvp-sys/evercore-catalog/issues)
+[Download](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Technical overview](docs/ARCHITECTURE.en.md) · [Privacy and security](docs/SECURITY.en.md) · [Report an issue](https://github.com/ardesmvp-sys/evercore-catalog/issues) · [Discord](https://discord.gg/KusxkE46aY)
 
 ## What is EVERCORE?
 
@@ -66,7 +66,15 @@ EVERCORE is actively developed. It is not a guarantee of successful connection t
 
 Planned directions include improved adaptive downloads, alternative connectivity options, deeper mod management, self-diagnostics and server monitoring. These are future goals, not promises of currently available features.
 
-## Support
+## Support and community
+
+[![Discord](https://img.shields.io/badge/Discord-Support-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/KusxkE46aY)
+
+[**Discord — EVERCORE support and the developer's server**](https://discord.gg/KusxkE46aY)
+
+Join our Discord for help installing and using EVERCORE, questions for the developer, troubleshooting and feedback. The same community is home to Project Season, a Project Zomboid server run by the developer of EVERCORE.
+
+Joining the community and game server is optional; access is subject to the server's rules.
 
 Use [GitHub Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues) for reproducible non-sensitive problems. Include launcher and game versions, the stage where the issue occurred, and a short description of expected and actual behavior. Do not post passwords, network invitations, account tokens, personal information or raw private logs. Review and redact diagnostics before sharing.
 ---
