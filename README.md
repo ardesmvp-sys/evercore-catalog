@@ -6,7 +6,7 @@
 
 [![Скачать EVERCORE](https://img.shields.io/badge/Скачать-EVERCORE-bb3447?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) [![Windows x64](https://img.shields.io/badge/Windows-x64-444444?style=for-the-badge)](https://github.com/ardesmvp-sys/evercore-catalog/releases) [![Project Zomboid](https://img.shields.io/badge/Project%20Zomboid-Build%2042-444444?style=for-the-badge)](https://projectzomboid.com/)
 
-[Скачать](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Техническая архитектура](docs/ARCHITECTURE.md) · [Безопасность и конфиденциальность](docs/SECURITY.md) · [Сообщить об ошибке](https://github.com/ardesmvp-sys/evercore-catalog/issues)
+[Скачать](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest) · [Техническая архитектура](docs/ARCHITECTURE.md) · [Безопасность и конфиденциальность](docs/SECURITY.md) · [Сообщить об ошибке](https://github.com/ardesmvp-sys/evercore-catalog/issues) · [Discord](https://discord.gg/KusxkE46aY)
 
 ## Что такое EVERCORE?
 
@@ -79,7 +79,15 @@ EVERCORE активно развивается. Успешное подключ�
 
 Это запланированные направления, а не перечень уже реализованных функций.
 
-## Поддержка
+## Поддержка и сообщество
+
+[![Discord](https://img.shields.io/badge/Discord-Поддержка-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/KusxkE46aY)
+
+[**Discord — поддержка EVERCORE и сервер разработчика**](https://discord.gg/KusxkE46aY)
+
+В Discord можно получить помощь с установкой и работой лаунчера, задать вопросы разработчику, сообщить о проблемах и предложить улучшения. Там же находится сообщество Project Season — сервера Project Zomboid от разработчика EVERCORE.
+
+Присоединение к сообществу и игровому серверу добровольное; доступ к серверу регулируется его правилами.
 
 О воспроизводимых ошибках без конфиденциальной информации сообщайте в [GitHub Issues](https://github.com/ardesmvp-sys/evercore-catalog/issues). Укажите версии лаунчера и игры, этап возникновения ошибки, ожидаемое и фактическое поведение.
 
