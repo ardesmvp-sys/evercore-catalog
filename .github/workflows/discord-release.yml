@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Preview, publish a stable release, or send to an isolated test channel
+        description: Preview or publish a stable release
         type: choice
-        options: [preview, publish, test]
+        options: [preview, publish]
         default: preview
       tag:
         description: Stable version tag (blank uses latest)
@@ -24,10 +24,8 @@ jobs:
     timeout-minutes: 8
     env:
       GH_TOKEN: ${{ github.token }}
-      DISCORD_TEST_CHANNEL_ID: ${{ vars.DISCORD_TEST_CHANNEL_ID }}
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
       DISCORD_DEV_NEWS_CHANNEL_ID: ${{ vars.DISCORD_DEV_NEWS_CHANNEL_ID }}
-      DISCORD_DEV_LOG_CHANNEL_ID: ${{ vars.DISCORD_DEV_LOG_CHANNEL_ID }}
     steps:
       - name: Validate and publish EVERCORE release
         run: |
@@ -110,52 +108,57 @@ jobs:
               text=str(r.get("body") or "").strip() or (patch.decode("utf-8-sig").strip() if patch else "")
               if not text: raise RuntimeError("Russian patch notes are missing")
               return text
-          def payload(r, text, kind):
+          def payload(r, text):
               tag=r["tag_name"]; link="https://github.com/"+REPO+"/releases/tag/"+tag
-              # Discord text is data, never shell code or mentions.
-              if kind=="news":
-                  desc="Вышло обновление EVERCORE "+tag[1:]+".\n\n"+text
-              else: desc=text
+              desc="Вышло обновление EVERCORE "+tag[1:]+".\n\n"+text
               limit=3900
               if len(desc)>limit: desc=desc[:limit].rstrip()+"\n\n… Полный патчноут по ссылке на релиз."
-              return {"embeds":[{"title":("EVERCORE "+tag[1:]+" — обновление" if kind=="news" else "EVERCORE "+tag[1:]+" — список изменений"),"url":link,"description":desc,"color":0xB32639,"timestamp":r.get("published_at"),"footer":{"text":"EVERCORE • "+tag+":"+kind}}],"allowed_mentions":{"parse":[]}}
-          def send(channel, token, bot_id, r, text, kind, attempt=0):
-              if not re.fullmatch(r"\d{17,22}",channel): raise RuntimeError("Invalid Discord channel ID")
+              return {"embeds":[{"title":"EVERCORE "+tag[1:]+" — обновление","url":link,"description":desc,"color":0xB32639,"timestamp":r.get("published_at"),"footer":{"text":"EVERCORE • "+tag+":news"}}],"allowed_mentions":{"parse":[]}}
+          def send(channel, token, bot_id, r, text, attempt=0):
+              if not re.fullmatch(r"\\d{17,22}",channel): raise RuntimeError("Invalid Discord channel ID")
               base=DISCORD+"/channels/"+channel+"/messages"
-              body=payload(r,text,kind)
+              body=payload(r,text)
               marker=body["embeds"][0]["footer"]["text"]
               before=""
               complete=False
-              legacy="EVERCORE • github-release:"+str(r["id"])+":"+kind
+              legacy="EVERCORE • github-release:"+str(r["id"])+":news"
+              matches=[]
               for _ in range(100):
                   page=request(base+"?limit=100"+("&before="+before if before else ""),token=token)
                   for msg in page:
                       if str(msg.get("author",{}).get("id"))==bot_id and any(e.get("footer",{}).get("text") in (marker,legacy) for e in msg.get("embeds",[])):
-                          request(base+"/"+msg["id"],method="PATCH",data=body,token=token)
-                          print(kind+": existing announcement updated, message_id="+msg["id"]); return
+                          matches.append(msg)
                   if len(page)<100: complete=True; break
                   before=page[-1]["id"]
               if not complete: raise RuntimeError("History scan incomplete; refusing possible duplicate")
+              if matches:
+                  # Keep the newest matching announcement, refresh it, and remove older duplicates.
+                  keep=matches[0]
+                  request(base+"/"+keep["id"],method="PATCH",data=body,token=token)
+                  for duplicate in matches[1:]:
+                      request(base+"/"+duplicate["id"],method="DELETE",token=token)
+                      print("duplicate removed, message_id="+duplicate["id"])
+                  print("news: existing announcement updated, message_id="+keep["id"]); return
               body["nonce"]=hashlib.sha256((channel+marker).encode()).hexdigest()[:24]
               body["enforce_nonce"]=True
               try: posted=request(base,method="POST",data=body,token=token)
               except AmbiguousSend:
                   if attempt>=2: raise
                   time.sleep(2+attempt)
-                  return send(channel,token,bot_id,r,text,kind,attempt+1)
+                  return send(channel,token,bot_id,r,text,attempt+1)
               if not posted.get("id"): raise RuntimeError("Missing Discord message ID")
-              print(kind+": published, message_id="+str(posted["id"]))
+              print("news: published, message_id="+str(posted["id"]))
           def main():
               if os.environ.get("GITHUB_REPOSITORY")!=REPO: raise RuntimeError("Unexpected repository")
               with open(os.environ["GITHUB_EVENT_PATH"],encoding="utf-8") as f: event=json.load(f)
               manual=os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch"
               mode=event.get("inputs",{}).get("mode","preview") if manual else "publish"
               if manual and os.environ.get("GITHUB_REF")!="refs/heads/main": raise RuntimeError("Manual runs must use main")
-              if mode not in ("preview","publish","test"): raise RuntimeError("Invalid mode")
+              if mode not in ("preview","publish"): raise RuntimeError("Invalid mode")
               release_id=event.get("release",{}).get("id")
               if not manual and not isinstance(release_id,int): raise RuntimeError("Missing release ID")
               selected=event.get("inputs",{}).get("tag","").strip() if manual else ""
-              if selected and not re.fullmatch(r"v\d+\.\d+\.\d+",selected): raise RuntimeError("Invalid release tag")
+              if selected and not re.fullmatch(r"v\\d+\\.\\d+\\.\\d+",selected): raise RuntimeError("Invalid release tag")
               endpoint=GH+(("/releases/tags/"+selected if selected else "/releases/latest") if manual else "/releases/"+str(release_id))
               # Release assets may still be uploading when the published event arrives.
               for attempt in range(6):
@@ -167,20 +170,13 @@ jobs:
                   time.sleep(10)
               text=notes(r)
               if mode=="preview":
-                  print(json.dumps(payload(r,text,"news"),ensure_ascii=False)); return
-              token=os.environ.get("DISCORD_BOT_TOKEN","").strip(); news=os.environ.get("DISCORD_DEV_NEWS_CHANNEL_ID","").strip(); log=os.environ.get("DISCORD_DEV_LOG_CHANNEL_ID","").strip()
+                  print(json.dumps(payload(r,text),ensure_ascii=False)); return
+              token=os.environ.get("DISCORD_BOT_TOKEN","").strip()
+              news=os.environ.get("DISCORD_DEV_NEWS_CHANNEL_ID","").strip()
               if not token: raise RuntimeError("Configure DISCORD_BOT_TOKEN")
-              test_channel=os.environ.get("DISCORD_TEST_CHANNEL_ID","")
-              if mode=="test":
-                  if not test_channel or test_channel in (news,log): raise RuntimeError("Configure a separate DISCORD_TEST_CHANNEL_ID")
-                  bot=request(DISCORD+"/users/@me",token=token)
-                  if not bot.get("bot"): raise RuntimeError("Expected a Discord bot token")
-                  send(test_channel,token,str(bot["id"]),r,"ТЕСТОВАЯ ПУБЛИКАЦИЯ\n\n"+text,"test"); return
               if not news: raise RuntimeError("Configure DISCORD_DEV_NEWS_CHANNEL_ID")
-              if log and log==news: raise RuntimeError("News and log channel IDs must differ")
               bot=request(DISCORD+"/users/@me",token=token)
               if not bot.get("bot"): raise RuntimeError("Expected a Discord bot token")
-              send(news,token,str(bot["id"]),r,text,"news")
-              if log: send(log,token,str(bot["id"]),r,text,"log")
+              send(news,token,str(bot["id"]),r,text)
           if __name__=="__main__": main()
           PY
