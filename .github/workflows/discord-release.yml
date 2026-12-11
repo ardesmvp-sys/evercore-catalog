@@ -5,10 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Preview without sending, or publish latest release
+        description: Preview, publish a stable release, or send to an isolated test channel
         type: choice
-        options: [preview, publish]
+        options: [preview, publish, test]
         default: preview
+      tag:
+        description: Stable version tag (blank uses latest)
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -19,29 +23,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
+      GH_TOKEN: ${{ github.token }}
+      DISCORD_TEST_CHANNEL_ID: ${{ vars.DISCORD_TEST_CHANNEL_ID }}
       DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
       DISCORD_DEV_NEWS_CHANNEL_ID: ${{ vars.DISCORD_DEV_NEWS_CHANNEL_ID }}
       DISCORD_DEV_LOG_CHANNEL_ID: ${{ vars.DISCORD_DEV_LOG_CHANNEL_ID }}
     steps:
-      - name: Send release via DEADLINE CORE
+      - name: Validate and publish EVERCORE release
         run: |
           python3 - <<'PY'
-          import json, os, re, time, urllib.request, urllib.error, urllib.parse, hashlib
+          import json, os, re, time, urllib.request, urllib.error, urllib.parse, hashlib, base64, tempfile, subprocess, pathlib
           REPO = "ardesmvp-sys/evercore-catalog"
           GH = "https://api.github.com/repos/" + REPO
           DISCORD = "https://discord.com/api/v10"
+          class AmbiguousSend(RuntimeError): pass
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
           def request(url, method="GET", data=None, token=None, raw=False):
               headers = {"User-Agent":"Evercore-Discord-Publisher/1.0", "Accept":"application/json"}
-              if token: headers["Authorization"] = "Bot " + token
+              host=urllib.parse.urlsplit(url).hostname
+              if token:
+                  if host!="discord.com": raise RuntimeError("Unexpected Discord host")
+                  headers["Authorization"]="Bot "+token
+              elif host=="api.github.com":
+                  gh=os.environ.get("GH_TOKEN","")
+                  if not gh: raise RuntimeError("GitHub token unavailable")
+                  headers["Authorization"]="Bearer "+gh
+              opener=urllib.request.build_opener(NoRedirect()) if "Authorization" in headers else urllib.request.build_opener()
               if data is not None: headers["Content-Type"]="application/json"
               body = json.dumps(data, ensure_ascii=False).encode() if data is not None else None
               for attempt in range(5):
                   try:
-                      with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers, method=method), timeout=30) as res:
+                      with opener.open(urllib.request.Request(url, data=body, headers=headers, method=method), timeout=30) as res:
                           blob=res.read(262145)
                           if len(blob)>262144: raise RuntimeError("Response too large")
                           return blob if raw else json.loads(blob)
                   except urllib.error.HTTPError as e:
+                      if method=="POST" and 500<=e.code<600: raise AmbiguousSend("Discord send result unknown") from None
                       if e.code==429 or (500<=e.code<600 and method!="POST"):
                           retry=1+attempt
                           if e.code==429:
@@ -49,25 +68,48 @@ jobs:
                               except Exception: pass
                           time.sleep(min(60,max(1,retry))); continue
                       raise RuntimeError("HTTP "+str(e.code)+" from "+urllib.parse.urlsplit(url).hostname) from None
+                  except (urllib.error.URLError,TimeoutError,ConnectionError):
+                      if method=="POST": raise AmbiguousSend("Discord send result unknown") from None
+                      time.sleep(1+attempt)
               raise RuntimeError("Retry limit reached")
           def valid_release(r):
               return not r.get("draft") and not r.get("prerelease") and bool(re.fullmatch(r"v\d+\.\d+\.\d+",str(r.get("tag_name",""))))
+          def asset(r,name):
+              a=next((x for x in r.get("assets",[]) if x.get("name")==name),None)
+              if not a: return None
+              expected="https://github.com/"+REPO+"/releases/download/"+r["tag_name"]+"/"+name
+              if a.get("browser_download_url")!=expected: raise RuntimeError("Unexpected release asset URL")
+              return a
+          def small_asset(r,name):
+              a=asset(r,name)
+              if not a: return None
+              blob=request(a["browser_download_url"],raw=True)
+              if a.get("digest") and a["digest"].lower()!="sha256:"+hashlib.sha256(blob).hexdigest(): raise RuntimeError("Asset checksum mismatch")
+              return blob
           def notes(r):
-              for name in ("patch-ru.txt","evercore-update.json"):
-                  a=next((x for x in r.get("assets",[]) if x.get("name")==name),None)
-                  if not a: continue
-                  expected="https://github.com/"+REPO+"/releases/download/"+r["tag_name"]+"/"+name
-                  if a.get("browser_download_url")!=expected: raise RuntimeError("Unexpected release asset URL")
-                  blob=request(expected,raw=True)
-                  if a.get("digest"):
-                      if a["digest"].lower()!="sha256:"+hashlib.sha256(blob).hexdigest(): raise RuntimeError("Patch checksum mismatch")
-                  if name.endswith(".json"): 
-                      m=json.loads(blob)
-                      if m.get("version")!=r["tag_name"][1:]: raise RuntimeError("Manifest version mismatch")
-                      value=m.get("notes","")
-                  else: value=blob.decode("utf-8-sig")
-                  if isinstance(value,str) and value.strip(): return value.strip()
-              return str(r.get("body") or "").strip() or "Подробности доступны в релизе GitHub."
+              tag=r["tag_name"]
+              filename="EVERCORE."+tag+"-x64.exe"
+              exe=asset(r,filename)
+              blob=small_asset(r,"evercore-update.json")
+              if not exe or not blob: raise RuntimeError("Release files incomplete")
+              m=json.loads(blob)
+              doc={k:m[k] for k in ("schema","version","file","size","sha256","notes")}
+              if doc["schema"]!=1 or doc["version"]!=tag[1:] or doc["file"]!=filename or type(doc["size"]) is not int or doc["size"]!=exe.get("size") or not re.fullmatch(r"[a-f0-9]{64}",doc["sha256"]): raise RuntimeError("Manifest mismatch")
+              if exe.get("digest","").lower()!="sha256:"+doc["sha256"]: raise RuntimeError("EXE digest mismatch or missing")
+              sig=base64.b64decode(m["signature"],validate=True)
+              if len(sig)!=64: raise RuntimeError("Invalid manifest signature")
+              with tempfile.TemporaryDirectory() as d:
+                  d=pathlib.Path(d)
+                  (d/"key.pem").write_text("-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7rhpxzKZqMcJ9TpMQU/Y/EDKLK78th5b/vO8QcqRGWs=\n-----END PUBLIC KEY-----\n",encoding="ascii")
+                  (d/"data").write_bytes(json.dumps(doc,ensure_ascii=False,separators=(",",":")).encode())
+                  (d/"signature").write_bytes(sig)
+                  verified=subprocess.run(["openssl","pkeyutl","-verify","-pubin","-inkey",str(d/"key.pem"),"-rawin","-in",str(d/"data"),"-sigfile",str(d/"signature")],capture_output=True,timeout=10)
+                  if verified.returncode: raise RuntimeError("Manifest signature verification failed")
+              patch=small_asset(r,"patch-ru.txt")
+              # The release body is the editable changelog; old releases may not have a separate patch asset.
+              text=str(r.get("body") or "").strip() or (patch.decode("utf-8-sig").strip() if patch else "")
+              if not text: raise RuntimeError("Russian patch notes are missing")
+              return text
           def payload(r, text, kind):
               tag=r["tag_name"]; link="https://github.com/"+REPO+"/releases/tag/"+tag
               # Discord text is data, never shell code or mentions.
@@ -76,35 +118,45 @@ jobs:
               else: desc=text
               limit=3900
               if len(desc)>limit: desc=desc[:limit].rstrip()+"\n\n… Полный патчноут по ссылке на релиз."
-              return {"embeds":[{"title":("EVERCORE "+tag[1:]+" — обновление" if kind=="news" else "EVERCORE "+tag[1:]+" — список изменений"),"url":link,"description":desc,"color":0xB32639,"footer":{"text":"EVERCORE • github-release:"+str(r["id"])+":"+kind}}],"allowed_mentions":{"parse":[]}}
-          def send(channel, token, bot_id, r, text, kind):
+              return {"embeds":[{"title":("EVERCORE "+tag[1:]+" — обновление" if kind=="news" else "EVERCORE "+tag[1:]+" — список изменений"),"url":link,"description":desc,"color":0xB32639,"timestamp":r.get("published_at"),"footer":{"text":"EVERCORE • "+tag+":"+kind}}],"allowed_mentions":{"parse":[]}}
+          def send(channel, token, bot_id, r, text, kind, attempt=0):
               if not re.fullmatch(r"\d{17,22}",channel): raise RuntimeError("Invalid Discord channel ID")
               base=DISCORD+"/channels/"+channel+"/messages"
               body=payload(r,text,kind)
               marker=body["embeds"][0]["footer"]["text"]
               before=""
-              for _ in range(10):
+              complete=False
+              legacy="EVERCORE • github-release:"+str(r["id"])+":"+kind
+              for _ in range(100):
                   page=request(base+"?limit=100"+("&before="+before if before else ""),token=token)
                   for msg in page:
-                      if str(msg.get("author",{}).get("id"))==bot_id and any(e.get("footer",{}).get("text")==marker for e in msg.get("embeds",[])):
+                      if str(msg.get("author",{}).get("id"))==bot_id and any(e.get("footer",{}).get("text") in (marker,legacy) for e in msg.get("embeds",[])):
                           request(base+"/"+msg["id"],method="PATCH",data=body,token=token)
-                          print(kind+": existing announcement updated"); return
-                  if len(page)<100: break
+                          print(kind+": existing announcement updated, message_id="+msg["id"]); return
+                  if len(page)<100: complete=True; break
                   before=page[-1]["id"]
+              if not complete: raise RuntimeError("History scan incomplete; refusing possible duplicate")
               body["nonce"]=hashlib.sha256((channel+marker).encode()).hexdigest()[:24]
               body["enforce_nonce"]=True
-              request(base,method="POST",data=body,token=token)
-              print(kind+": published")
+              try: posted=request(base,method="POST",data=body,token=token)
+              except AmbiguousSend:
+                  if attempt>=2: raise
+                  time.sleep(2+attempt)
+                  return send(channel,token,bot_id,r,text,kind,attempt+1)
+              if not posted.get("id"): raise RuntimeError("Missing Discord message ID")
+              print(kind+": published, message_id="+str(posted["id"]))
           def main():
               if os.environ.get("GITHUB_REPOSITORY")!=REPO: raise RuntimeError("Unexpected repository")
               with open(os.environ["GITHUB_EVENT_PATH"],encoding="utf-8") as f: event=json.load(f)
               manual=os.environ.get("GITHUB_EVENT_NAME")=="workflow_dispatch"
               mode=event.get("inputs",{}).get("mode","preview") if manual else "publish"
               if manual and os.environ.get("GITHUB_REF")!="refs/heads/main": raise RuntimeError("Manual runs must use main")
-              if mode not in ("preview","publish"): raise RuntimeError("Invalid mode")
+              if mode not in ("preview","publish","test"): raise RuntimeError("Invalid mode")
               release_id=event.get("release",{}).get("id")
               if not manual and not isinstance(release_id,int): raise RuntimeError("Missing release ID")
-              endpoint=GH+("/releases/latest" if manual else "/releases/"+str(release_id))
+              selected=event.get("inputs",{}).get("tag","").strip() if manual else ""
+              if selected and not re.fullmatch(r"v\d+\.\d+\.\d+",selected): raise RuntimeError("Invalid release tag")
+              endpoint=GH+(("/releases/tags/"+selected if selected else "/releases/latest") if manual else "/releases/"+str(release_id))
               # Release assets may still be uploading when the published event arrives.
               for attempt in range(6):
                   r=request(endpoint)
@@ -117,7 +169,14 @@ jobs:
               if mode=="preview":
                   print(json.dumps(payload(r,text,"news"),ensure_ascii=False)); return
               token=os.environ.get("DISCORD_BOT_TOKEN",""); news=os.environ.get("DISCORD_DEV_NEWS_CHANNEL_ID",""); log=os.environ.get("DISCORD_DEV_LOG_CHANNEL_ID","")
-              if not token or not news: raise RuntimeError("Configure DISCORD_BOT_TOKEN and DISCORD_DEV_NEWS_CHANNEL_ID")
+              if not token: raise RuntimeError("Configure DISCORD_BOT_TOKEN")
+              test_channel=os.environ.get("DISCORD_TEST_CHANNEL_ID","")
+              if mode=="test":
+                  if not test_channel or test_channel in (news,log): raise RuntimeError("Configure a separate DISCORD_TEST_CHANNEL_ID")
+                  bot=request(DISCORD+"/users/@me",token=token)
+                  if not bot.get("bot"): raise RuntimeError("Expected a Discord bot token")
+                  send(test_channel,token,str(bot["id"]),r,"ТЕСТОВАЯ ПУБЛИКАЦИЯ\n\n"+text,"test"); return
+              if not news: raise RuntimeError("Configure DISCORD_DEV_NEWS_CHANNEL_ID")
               if log and log==news: raise RuntimeError("News and log channel IDs must differ")
               bot=request(DISCORD+"/users/@me",token=token)
               if not bot.get("bot"): raise RuntimeError("Expected a Discord bot token")
