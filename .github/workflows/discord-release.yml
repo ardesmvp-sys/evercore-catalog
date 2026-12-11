@@ -56,7 +56,7 @@ jobs:
                       with opener.open(urllib.request.Request(url, data=body, headers=headers, method=method), timeout=30) as res:
                           blob=res.read(262145)
                           if len(blob)>262144: raise RuntimeError("Response too large")
-                          return blob if raw else json.loads(blob)
+                          return blob if raw else (json.loads(blob) if blob else None)
                   except urllib.error.HTTPError as e:
                       if method=="POST" and 500<=e.code<600: raise AmbiguousSend("Discord send result unknown") from None
                       if e.code==429 or (500<=e.code<600 and method!="POST"):
