@@ -168,7 +168,7 @@ jobs:
               text=notes(r)
               if mode=="preview":
                   print(json.dumps(payload(r,text,"news"),ensure_ascii=False)); return
-              token=os.environ.get("DISCORD_BOT_TOKEN",""); news=os.environ.get("DISCORD_DEV_NEWS_CHANNEL_ID",""); log=os.environ.get("DISCORD_DEV_LOG_CHANNEL_ID","")
+              token=os.environ.get("DISCORD_BOT_TOKEN","").strip(); news=os.environ.get("DISCORD_DEV_NEWS_CHANNEL_ID","").strip(); log=os.environ.get("DISCORD_DEV_LOG_CHANNEL_ID","").strip()
               if not token: raise RuntimeError("Configure DISCORD_BOT_TOKEN")
               test_channel=os.environ.get("DISCORD_TEST_CHANNEL_ID","")
               if mode=="test":
