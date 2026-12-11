@@ -44,6 +44,8 @@ jobs:
               if ch.get("type")!=0: raise SystemExit("Safety check failed: #"+expected+" is not a standard text channel")
           guilds={ch.get("guild_id") for ch in channels.values()}
           if len(guilds)!=1 or None in guilds: raise SystemExit("Channels do not belong to one verified Discord server")
+          print("Verified server guild_id="+str(next(iter(guilds))))
+          for name,ch in channels.items(): print("CHANNEL #"+name+" id="+ids[name]+" guild_id="+str(ch.get("guild_id")))
           print("Verified server and exact channels: #dev-news, #dev-log, #bot-test")
           for name in ("dev-log","bot-test"):
               api("/channels/"+ids[name],method="DELETE")
