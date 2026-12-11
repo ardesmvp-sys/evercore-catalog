@@ -100,7 +100,7 @@ jobs:
               if len(sig)!=64: raise RuntimeError("Invalid manifest signature")
               with tempfile.TemporaryDirectory() as d:
                   d=pathlib.Path(d)
-                  (d/"key.pem").write_text("-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7rhpxzKZqMcJ9TpMQU/Y/EDKLK78th5b/vO8QcqRGWs=\n-----END PUBLIC KEY-----\n",encoding="ascii")
+                  (d/"key.pem").write_text("-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAkgezfE+Lx4OZBjJyiqxv+3thZKDO9i5C5KoljGUIGb8=\n-----END PUBLIC KEY-----\n",encoding="ascii")
                   (d/"data").write_bytes(json.dumps(doc,ensure_ascii=False,separators=(",",":")).encode())
                   (d/"signature").write_bytes(sig)
                   verified=subprocess.run(["openssl","pkeyutl","-verify","-pubin","-inkey",str(d/"key.pem"),"-rawin","-in",str(d/"data"),"-sigfile",str(d/"signature")],capture_output=True,timeout=10)
