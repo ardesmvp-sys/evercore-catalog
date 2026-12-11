@@ -115,7 +115,7 @@ jobs:
               if len(desc)>limit: desc=desc[:limit].rstrip()+"\n\n… Полный патчноут по ссылке на релиз."
               return {"embeds":[{"title":"EVERCORE "+tag[1:]+" — обновление","url":link,"description":desc,"color":0xB32639,"timestamp":r.get("published_at"),"footer":{"text":"EVERCORE • "+tag+":news"}}],"allowed_mentions":{"parse":[]}}
           def send(channel, token, bot_id, r, text, attempt=0):
-              if not re.fullmatch(r"\\d{17,22}",channel): raise RuntimeError("Invalid Discord channel ID")
+              if not re.fullmatch(r"\d{17,22}",channel): raise RuntimeError("Invalid Discord channel ID")
               base=DISCORD+"/channels/"+channel+"/messages"
               body=payload(r,text)
               marker=body["embeds"][0]["footer"]["text"]
@@ -158,7 +158,7 @@ jobs:
               release_id=event.get("release",{}).get("id")
               if not manual and not isinstance(release_id,int): raise RuntimeError("Missing release ID")
               selected=event.get("inputs",{}).get("tag","").strip() if manual else ""
-              if selected and not re.fullmatch(r"v\\d+\\.\\d+\\.\\d+",selected): raise RuntimeError("Invalid release tag")
+              if selected and not re.fullmatch(r"v\d+\.\d+\.\d+",selected): raise RuntimeError("Invalid release tag")
               endpoint=GH+(("/releases/tags/"+selected if selected else "/releases/latest") if manual else "/releases/"+str(release_id))
               # Release assets may still be uploading when the published event arrives.
               for attempt in range(6):
