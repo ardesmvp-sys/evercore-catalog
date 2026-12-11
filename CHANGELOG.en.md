@@ -4,6 +4,16 @@
 
 Confirmed public releases and selected changes. This is not a complete internal development log. See [GitHub Releases](https://github.com/ardesmvp-sys/evercore-catalog/releases).
 
+## [1.56.61](https://github.com/ardesmvp-sys/evercore-catalog/releases/tag/v1.56.61) — 2026-12-11
+
+- Fixed Radmin distribution of registered server mods: a stale Steam Only flag no longer excludes a verified local package.
+- Package mapping now uses the actual Mod ID and Workshop ID from the server library.
+- Fixed inclusion of EVERCOREIsoSpectator in the second server manifest without requiring a Steam download during connection.
+- Fixed the active Online status appearance in server panels.
+- Retained the 1.56.60 fix: a missing stale package directory no longer blocks a verified update, and active mods are protected from deletion.
+
+13 focused automated tests passed. A read-only validation of the second server profile confirmed 12 active mods and 12 packages, with EVERCOREIsoSpectator mapped to Workshop ID 3853819476. The check did not stop the server or modify its INI or game files.
+
 ## [1.55.82](https://github.com/ardesmvp-sys/evercore-catalog/releases/tag/v1.55.82) — 2026-12-04
 
 - SteamCMD no-progress detection and bounded repeated failures.
