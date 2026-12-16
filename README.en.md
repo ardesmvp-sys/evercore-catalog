@@ -10,7 +10,7 @@ A client launcher for joining the DEADLINE Project Zomboid server. This reposito
 
 1. Install Project Zomboid through Steam.
 2. Apply on the DEADLINE website and wait for access to be activated.
-3. Open the [DEADLINE PLAYER page](player/README.md) for Windows x64 download information.
+3. [Download DEADLINE PLAYER for Windows x64](https://github.com/ardesmvp-sys/evercore-catalog/releases/download/player-v0.2.67/EVERCORE.Player.v0.2.67.exe).
 4. Start PLAYER and follow the prompts to join DEADLINE.
 
 The launcher compares the required mods with local files, reuses matching files, and shows the connection stage. Downloading PLAYER does not grant access to a private server or replace Steam and game ownership.
