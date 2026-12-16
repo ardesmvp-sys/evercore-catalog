@@ -5,7 +5,7 @@
 
 ## Downloads
 
-Use the [official project release page](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest). Verify that the repository owner and release version are correct. Do not disable antivirus, Windows security controls or game ownership checks to run EVERCORE. Current portable builds may lack Windows Authenticode signing. The launcher's signed update manifest is a separate integrity mechanism.
+Use the [DEADLINE PLAYER page](../player/README.md). Verify that the repository owner and release version are correct. Do not disable antivirus, Windows security controls or game ownership checks to run EVERCORE. Current portable builds may lack Windows Authenticode signing. The launcher's signed update manifest is a separate integrity mechanism.
 
 ## Data handling
 
