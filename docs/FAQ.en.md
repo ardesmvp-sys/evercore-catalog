@@ -4,7 +4,7 @@
 
 **Do I need to own the game?** Yes. EVERCORE does not replace Steam or Project Zomboid ownership.
 
-**Which file should I download?** Choose the Windows x64 EXE in the [latest release](https://github.com/ardesmvp-sys/evercore-catalog/releases/latest). The JSON manifest is for the updater.
+**Which file should I download?** See the [DEADLINE PLAYER page](../player/README.md) for the Windows x64 client.
 
 **Why is the first connection slow?** Large collections require many file checks and downloads. Time depends on network, disk, Steam and server availability. Matching files may be reused.
 
