@@ -1,4 +1,4 @@
-# EVERCORE roadmap
+# DEADLINE PLAYER roadmap
 
 [Русский](ROADMAP.md) · **English**
 
@@ -14,7 +14,6 @@ Validate new-player connections across different computers and networks, stabili
 | Connectivity | Alternatives to mandatory Radmin VPN where technically feasible. |
 | Mod management | Dependencies, conflicts, load order, profiles, versions and safe rollback. |
 | Self-diagnostics | Identify failures, explain them clearly and provide safe recovery. |
-| Server monitoring | CPU, RAM, networking, players, errors, backups and schedules. |
 
 These are development goals, not commitments to specific delivery dates or descriptions of currently available functionality.
 
