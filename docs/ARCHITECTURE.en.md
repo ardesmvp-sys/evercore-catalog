@@ -10,7 +10,6 @@ This document describes the public-facing design, not confidential infrastructur
 | Component | Purpose |
 | --- | --- |
 | Windows desktop client | Electron-based interface with a Node.js service layer. |
-| Server management | Controls locally managed dedicated-server lifecycle, configuration and registered mod packages. |
 | Catalog | Publishes server discovery information. Visibility does not grant authorization. |
 | Profile manager | Prepares isolated local game data and mod profiles for supported servers. |
 | Synchronization | Compares expected files, reuses local candidates, attempts SteamCMD downloads, and requests authorized missing files from the server. |
@@ -38,8 +37,6 @@ Release assets include the Windows x64 executable and an update manifest. The si
 
 ## Operational boundaries
 
-- Administrative actions are distinct from public catalog visibility and player access.
-- Mod changes and integration changes may require an offline server.
 - Steam and game authentication remain separate from the EVERCORE profile.
 - Network access is governed by the server's configuration; Radmin VPN remains an external dependency for servers that use it.
 - Third-party content may be redistributed only with applicable permission and in compliance with platform terms.
